@@ -59,12 +59,12 @@
 </head>
 <body class="text-gray-800 flex flex-col md:flex-row h-screen overflow-hidden">
 
-    <!-- 左側邊欄：詞彙列表 -->
-    <div class="w-full md:w-72 bg-white shadow-xl flex flex-col z-10 h-1/3 md:h-full border-r border-amber-100 flex-shrink-0">
-        <div class="p-5 bg-amber-700 text-white shadow-md relative">
-            <h1 class="text-2xl font-bold tracking-widest text-center">詞彙遊樂園</h1>
+    <!-- 左側邊欄：詞彙列表 (手機版改為頂部橫向滑動，iPad/電腦維持左側) -->
+    <div class="w-full md:w-72 bg-white shadow-xl flex flex-col z-10 md:h-full border-r border-b md:border-b-0 border-amber-100 flex-shrink-0">
+        <div class="p-3 md:p-5 bg-amber-700 text-white shadow-md relative">
+            <h1 class="text-xl md:text-2xl font-bold tracking-widest text-center">詞彙遊樂園</h1>
         </div>
-        <ul id="word-list" class="flex-1 overflow-y-auto no-scrollbar p-3 space-y-2 bg-[#faf8ec]">
+        <ul id="word-list" class="flex flex-row md:flex-col overflow-x-auto md:overflow-y-auto no-scrollbar p-2 md:p-3 gap-2 bg-[#faf8ec] md:flex-1">
             <!-- 詞彙按鈕將透過 JavaScript 動態生成 -->
         </ul>
     </div>
@@ -106,8 +106,8 @@
                         <div class="w-full h-full absolute border-b-2 border-dashed border-amber-300 transform rotate-45 scale-150 origin-center"></div>
                         <div class="w-full h-full absolute border-b-2 border-dashed border-amber-300 transform -rotate-45 scale-150 origin-center"></div>
                     </div>
-                    <!-- 筆順動畫容器 -->
-                    <div id="character-canvas" class="absolute inset-0 z-10 cursor-pointer" title="點擊田字格進行書寫測驗！"></div>
+                    <!-- 筆順動畫容器 (加入 touch-action: none 防止觸控設備畫畫時網頁跟著滑動) -->
+                    <div id="character-canvas" class="absolute inset-0 z-10 cursor-pointer" style="touch-action: none;" title="點擊田字格進行書寫測驗！"></div>
                     
                     <!-- 寫對時的星星動畫容器 -->
                     <div id="success-animation" class="absolute inset-0 z-20 pointer-events-none flex items-center justify-center hidden">
@@ -260,14 +260,17 @@
             const listContainer = document.getElementById('word-list');
             words.forEach((word, index) => {
                 const li = document.createElement('li');
+                li.className = 'flex-shrink-0 md:w-full'; // 確保手機端橫向排列時不被擠壓
+                
                 const btn = document.createElement('button');
-                btn.className = 'w-full text-left px-5 py-3 rounded-xl text-lg font-bold text-amber-900 transition-all hover:bg-amber-100 hover:scale-[1.02] focus:outline-none';
+                // 根據設備調整按鈕樣式與選取框
+                btn.className = 'w-full whitespace-nowrap md:whitespace-normal text-center md:text-left px-5 py-2 md:py-3 rounded-xl text-base md:text-lg font-bold text-amber-900 transition-all hover:bg-amber-100 hover:scale-[1.02] focus:outline-none border-2 border-transparent';
                 btn.textContent = word;
                 btn.onclick = () => {
                     if(activeWordBtn) {
-                        activeWordBtn.classList.remove('bg-amber-200', 'border-l-8', 'border-amber-600', 'shadow-sm');
+                        activeWordBtn.classList.remove('bg-amber-200', 'border-amber-600', 'shadow-sm');
                     }
-                    btn.classList.add('bg-amber-200', 'border-l-8', 'border-amber-600', 'shadow-sm');
+                    btn.classList.add('bg-amber-200', 'border-amber-600', 'shadow-sm');
                     activeWordBtn = btn;
                     selectWord(word);
                 };
